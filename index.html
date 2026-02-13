@@ -486,6 +486,8 @@
             background: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(10px);
             animation: fadeIn 0.4s;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         @keyframes fadeIn {
@@ -498,7 +500,7 @@
                 rgba(255, 255, 255, 0.15) 0%, 
                 rgba(255, 255, 255, 0.08) 100%);
             backdrop-filter: blur(40px);
-            margin: 3% auto;
+            margin: 20px auto;
             width: 90%;
             max-width: 600px;
             border-radius: 50px;
@@ -506,7 +508,7 @@
             box-shadow: 0 30px 100px rgba(0, 0, 0, 0.7),
                         inset 0 0 50px rgba(255, 255, 255, 0.05);
             animation: modalSlideIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            overflow: hidden;
+            overflow: visible;
             position: relative;
         }
 
@@ -550,6 +552,7 @@
             text-align: center;
             border-bottom: 2px solid rgba(255, 255, 255, 0.2);
             position: relative;
+            border-radius: 50px 50px 0 0;
         }
 
         .modal-header h2 {
@@ -570,9 +573,21 @@
         }
 
         .modal-body {
-            padding: 50px;
+            padding: 40px;
             position: relative;
             z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-size: 1.1em;
         }
 
         .prize-display {
@@ -733,7 +748,7 @@
         .success-animation h3 {
             color: #4caf50;
             font-size: 2.5em;
-            margin: 30px 0;
+            margin: 30px 0 20px;
             font-weight: 900;
         }
 
@@ -741,6 +756,7 @@
             color: rgba(255, 255, 255, 0.9);
             font-size: 1.3em;
             font-weight: 600;
+            line-height: 1.6;
         }
 
         /* Password Modal */
@@ -964,38 +980,48 @@
             
             .modal-content {
                 width: 95%;
-                margin: 10% auto;
+                margin: 10px auto;
                 border-radius: 30px;
             }
             
             .modal-header {
-                padding: 30px 20px;
+                padding: 25px 20px;
+                border-radius: 30px 30px 0 0;
             }
             
             .modal-header h2 {
-                font-size: 2em;
+                font-size: 1.8em;
+                margin-bottom: 10px;
             }
             
             .modal-header p {
-                font-size: 1.1em;
+                font-size: 1em;
             }
             
             .modal-body { 
-                padding: 25px 20px;
+                padding: 20px;
             }
             
             .prize-amount { 
-                font-size: 3em;
+                font-size: 2.8em;
             }
             
             .prize-display {
-                padding: 20px;
+                padding: 20px 15px;
                 border-radius: 20px;
-                margin-bottom: 25px;
+                margin-bottom: 20px;
+            }
+
+            .prize-display > div:first-child {
+                font-size: 1.2em;
+            }
+            
+            .form-group {
+                margin-bottom: 15px;
             }
             
             .form-group label {
-                font-size: 1em;
+                font-size: 0.95em;
                 margin-bottom: 8px;
             }
             
@@ -1009,6 +1035,7 @@
                 padding: 16px;
                 font-size: 1.1em;
                 border-radius: 18px;
+                margin-top: 10px;
             }
             
             .admin-btn {
@@ -1047,7 +1074,7 @@
             
             .password-modal-content {
                 width: 95%;
-                margin: 20% auto;
+                margin: 15% auto;
                 border-radius: 30px;
             }
             
@@ -1128,12 +1155,94 @@
                 font-size: 1em;
             }
             
+            .modal-content {
+                width: 96%;
+                margin: 5px auto;
+                border-radius: 25px;
+            }
+            
+            .modal-header {
+                padding: 20px 15px;
+                border-radius: 25px 25px 0 0;
+            }
+            
             .modal-header h2 {
-                font-size: 1.6em;
+                font-size: 1.5em;
+                margin-bottom: 8px;
+            }
+
+            .modal-header p {
+                font-size: 0.9em;
+            }
+            
+            .modal-body {
+                padding: 15px;
             }
             
             .prize-amount { 
-                font-size: 2.5em;
+                font-size: 2.2em;
+            }
+
+            .prize-display {
+                padding: 15px 10px;
+                margin-bottom: 15px;
+            }
+
+            .prize-display > div:first-child {
+                font-size: 1em;
+                margin-bottom: 5px;
+            }
+
+            .form-group {
+                margin-bottom: 12px;
+            }
+
+            .form-group label {
+                font-size: 0.9em;
+                margin-bottom: 6px;
+            }
+
+            .form-group input {
+                padding: 12px 15px;
+                font-size: 16px;
+            }
+
+            .submit-btn {
+                padding: 14px;
+                font-size: 1em;
+                letter-spacing: 1px;
+            }
+
+            .close-modal {
+                top: 10px;
+                right: 10px;
+                font-size: 1.8em;
+                width: 35px;
+                height: 35px;
+            }
+
+            .success-animation {
+                padding: 20px 15px;
+            }
+
+            .success-animation .checkmark {
+                width: 80px;
+                height: 80px;
+                margin: 15px auto;
+            }
+
+            .success-animation h3 {
+                font-size: 1.6em;
+                margin: 15px 0 10px;
+            }
+
+            .success-animation p {
+                font-size: 1em;
+                line-height: 1.5;
+            }
+
+            .success-animation .submit-btn {
+                margin-top: 15px;
             }
             
             .admin-panel h2 {
@@ -1142,6 +1251,14 @@
             
             .password-modal-header h2 {
                 font-size: 1.8em;
+            }
+
+            .password-modal-content {
+                border-radius: 25px;
+            }
+
+            .password-modal-header {
+                border-radius: 25px 25px 0 0;
             }
         }
 
@@ -1712,12 +1829,22 @@
             currentEnvelopeIndex = envelopeIndex;
             document.getElementById('displayPrizeAmount').textContent = formatMoney(currentPrize.amount);
             document.getElementById('prizeModal').style.display = 'block';
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+            document.body.style.position = 'fixed';
+            document.body.style.width = '100%';
         }
 
         // Close modal
         function closeModal() {
             document.getElementById('prizeModal').style.display = 'none';
             document.getElementById('claimForm').reset();
+            
+            // Restore body scroll
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.width = '';
         }
 
         // Submit claim
@@ -1755,12 +1882,22 @@
 
             closeModal();
             document.getElementById('successModal').style.display = 'block';
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+            document.body.style.position = 'fixed';
+            document.body.style.width = '100%';
         }
 
         // Close success modal
         function closeSuccessModal() {
             document.getElementById('successModal').style.display = 'none';
             renderEnvelopes();
+            
+            // Restore body scroll
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.width = '';
         }
 
         // Toggle admin panel
@@ -1773,6 +1910,11 @@
                     // Show password modal
                     document.getElementById('passwordModal').style.display = 'block';
                     document.getElementById('adminPassword').focus();
+                    
+                    // Prevent body scroll
+                    document.body.style.overflow = 'hidden';
+                    document.body.style.position = 'fixed';
+                    document.body.style.width = '100%';
                 } else {
                     // Already authenticated
                     panel.style.display = 'block';
@@ -1822,6 +1964,11 @@
             document.getElementById('passwordModal').style.display = 'none';
             document.getElementById('adminPassword').value = '';
             document.getElementById('passwordError').style.display = 'none';
+            
+            // Restore body scroll
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.width = '';
         }
 
         // Reset all envelopes
